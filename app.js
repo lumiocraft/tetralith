@@ -8,6 +8,7 @@ const THEMES = {
 };
 const S = { game: null, mode: 'marathon', theme: 'neon', sound: true, keys: new Set(), das: 0, arr: 0, dir: 0, soft: false, particles: [], flash: [], shake: 0, last: 0 };
 const bctx = $('board').getContext('2d'), hctx = $('hold').getContext('2d'), nctx = $('next').getContext('2d');
+const mhctx = $('mhold').getContext('2d'), mnctx = $('mnext').getContext('2d');
 
 // ---- audio (synthesized, no assets) ----
 let ac = null;
@@ -72,6 +73,12 @@ function hud() {
   $('timeLabel').textContent = g.mode === 'ultra' ? 'Left' : 'Time'; $('time').textContent = fmt(g.mode === 'ultra' ? Math.max(0, 120000 - g.time) : g.time);
   const b = best(g.mode); $('best').textContent = b == null ? '-' : g.mode === 'sprint' ? fmt(b) : b.toLocaleString();
   drawMini(hctx, [g.hold], 96, 72); drawMini(nctx, g.next, 96, 300);
+  // compact mobile HUD (hidden on desktop): scaled copies of the side panels
+  $('mscore').textContent = g.score.toLocaleString();
+  $('mlines').textContent = g.mode === 'sprint' ? `${g.lines} / 40 lines` : `${g.lines} lines, lv ${g.level}`;
+  $('mtime').textContent = (g.mode === 'ultra' ? 'left ' : '') + fmt(g.mode === 'ultra' ? Math.max(0, 120000 - g.time) : g.time);
+  mhctx.drawImage($('hold'), 0, 0, 96, 72, 0, 0, 56, 44);
+  mnctx.clearRect(0, 0, 56, 44); mnctx.drawImage($('next'), 0, 0, 96, 58, 0, 3, 56, 34);
 }
 const best = (m) => { const v = localStorage.getItem('lumio-blocks:best:' + m); return v == null ? null : +v; };
 function saveBest(g) {
@@ -112,6 +119,7 @@ function end(won) {
 const DAS = 140, ARR = 28;
 function press(a) {
   const g = S.game; if (!g || g.over) return;
+  if (a === 'pause' && (!$('menu').classList.contains('hidden') || !$('end').classList.contains('hidden'))) return;
   if (g.paused && a !== 'pause') return;
   if (a === 'left') { S.dir = -1; S.das = 0; S.arr = 0; handle2(g.move(-1)); }
   if (a === 'right') { S.dir = 1; S.das = 0; S.arr = 0; handle2(g.move(1)); }
@@ -133,7 +141,7 @@ addEventListener('keydown', (e) => {
   S.keys.add(e.key); press(a);
 });
 addEventListener('keyup', (e) => { const a = MAP[e.key]; if (a) { S.keys.delete(e.key); release(a); } });
-document.querySelectorAll('#touch button').forEach((b) => {
+document.querySelectorAll('#touch button, #mpause').forEach((b) => {
   const a = b.dataset.a; b.addEventListener('pointerdown', (e) => { e.preventDefault(); S.keys.add('t' + a); press(a); }); 
   const up = () => { S.keys.delete('t' + a); release(a); }; b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
 });
@@ -153,6 +161,7 @@ function tick(now) {
   S.particles = S.particles.filter((p) => p.life > 0);
   for (const f of S.flash) f.a -= dt / 300; S.flash = S.flash.filter((f) => f.a > 0);
   S.shake = Math.max(0, S.shake - dt / 40);
+  document.body.classList.toggle('overlay-open', !$('menu').classList.contains('hidden') || !$('end').classList.contains('hidden'));
   if (g) { drawBoard(); hud(); }
   requestAnimationFrame(tick);
 }
@@ -166,7 +175,7 @@ $('modes').onclick = (e) => { const b = e.target.closest('button'); if (!b) retu
 $('theme').onchange = (e) => { S.theme = e.target.value; localStorage.setItem('lumio-blocks:theme', S.theme); };
 $('sound').onchange = (e) => { S.sound = e.target.checked; };
 S.theme = localStorage.getItem('lumio-blocks:theme') || 'neon'; $('theme').value = S.theme;
-function fit() { const k = Math.min(1, (innerHeight - (matchMedia('(max-width:700px),(pointer:coarse)').matches ? 90 : 20)) / 640, innerWidth / 330); document.querySelector('.shell').style.zoom = k; }
+function fit() { const mobile = matchMedia('(max-width:700px),(pointer:coarse)').matches; const k = Math.min(1, (innerHeight - (mobile ? 236 : 20)) / 640, innerWidth / 330); const sh = document.querySelector('.shell'); sh.style.zoom = k; sh.style.paddingTop = mobile ? Math.round(68 / k) + 'px' : ''; }
 addEventListener('resize', fit); fit();
 // test/demo hooks: ?seed=123&mode=sprint autostarts a deterministic game
 const q = new URLSearchParams(location.search);

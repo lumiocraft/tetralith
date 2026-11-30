@@ -33,7 +33,7 @@
         <button data-mode="ultra"><b>Ultra</b><small>Two minutes, highest score wins</small></button>
       </div>
       <button class="go" id="start">Play</button>
-      <p class="keys">&larr; &rarr; move &middot; &darr; soft drop &middot; Space hard drop<br>&uarr; or X rotate &middot; Z rotate back &middot; C hold &middot; P pause</p>
+      <p class="keys"><span class="k-only">&larr; &rarr; move &middot; &darr; soft drop &middot; Space hard drop<br>&uarr; or X rotate &middot; Z rotate back &middot; C hold &middot; P pause</span><span class="t-only">Buttons under the board: &larr; &rarr; move &middot; &darr; soft drop &middot; Drop slams<br>curved arrows rotate &middot; Hold swaps &middot; &#10074;&#10074; above pauses</span></p>
       <div class="opts"><label>Theme <select id="theme"><option value="neon">Neon</option><option value="classic">Classic</option><option value="mono">Mono</option></select></label><label><input type="checkbox" id="sound" checked> Sound</label></div>
     </div>
     <div class="overlay hidden" id="end"><h2 id="endTitle">Game over</h2><p id="endInfo"></p><button class="go" id="again">Play again</button><button id="toMenu" class="ghost">Menu</button></div>
@@ -42,6 +42,12 @@
   <aside class="col right">
     <div class="card"><h3>Next</h3><canvas id="next" width="96" height="300"></canvas></div>
   </aside>
+</div>
+<div class="hud" id="mhud">
+  <canvas id="mhold" width="56" height="44" aria-label="Held piece"></canvas>
+  <div class="mh-stats"><b id="mscore">0</b><span id="mlines">0 lines</span><span id="mtime">0:00</span></div>
+  <canvas id="mnext" width="56" height="44" aria-label="Next piece"></canvas>
+  <button id="mpause" data-a="pause" aria-label="Pause or resume">&#10074;&#10074;</button>
 </div>
 <div class="touch" id="touch">
   <button data-a="left">&larr;</button><button data-a="right">&rarr;</button><button data-a="down">&darr;</button>

@@ -28,8 +28,19 @@ button.go:hover{filter:brightness(1.1)}button.ghost{background:none;border:1px s
 .toast.show{animation:pop .9s ease-out}
 @keyframes pop{0%{opacity:0;transform:scale(.7)}15%{opacity:1;transform:scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translateY(-24px)}}
 .touch{display:none}
+.hud{display:none}
+.keys .t-only{display:none}
 @media(max-width:700px),(pointer:coarse){
-  .col.left,.col.right{display:none}.shell{padding-top:6px}
+  .col.left,.col.right{display:none}.shell{padding-top:64px}
+  .hud{display:flex;align-items:center;gap:10px;position:fixed;top:6px;left:8px;right:8px;z-index:5;background:#17132cd9;border:1px solid var(--line);border-radius:12px;padding:6px 10px;box-shadow:0 8px 24px #0007}
+  .hud canvas{background:#0b0918;border-radius:8px;flex:none}
+  .mh-stats{flex:1;display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .mh-stats b{font-size:17px;font-variant-numeric:tabular-nums}
+  .mh-stats span{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+  #mpause{background:#1d1840;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font-size:14px;touch-action:none;flex:none}
+  body.overlay-open .touch{display:none}
+  body.overlay-open .hud{display:none}
+  .keys .k-only{display:none}.keys .t-only{display:inline}
   .touch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:fixed;left:8px;right:8px;bottom:8px}
   .touch button{background:#1d1840;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:16px 0;font-size:18px;touch-action:none}
 }

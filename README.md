@@ -18,7 +18,7 @@ The GIF and screenshots are real captures of the game in headless Chrome, played
 - **Lock delay:** 500 ms with up to 15 move/rotate resets, so you can slide pieces under overhangs
 - **Scoring:** singles to tetrises, T-spins and T-spin minis (3-corner rule), back-to-back bonus at 1.5x, combos, soft and hard drop points, level speed curve from the guideline formula
 - **Modes:** Marathon (endless), Sprint (40 lines, best time saved), Ultra (2 minutes, best score saved)
-- **Handling:** DAS 140 ms, ARR 28 ms, soft drop at roughly 36x speed, touch buttons on phones
+- **Handling:** DAS 140 ms, ARR 28 ms, soft drop at roughly 36x speed, touch buttons and a compact HUD (score, hold, next, pause) on phones
 - **Polish:** three themes (Neon, Classic, Mono), synthesized sound effects (no audio files), line-clear flash and particles, screen shake, auto-pause when the tab loses focus, `prefers-reduced-motion` respected
 
 ## Why
