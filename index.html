@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Lumio Blocks: falling blocks, done right</title>
+<meta name="description" content="Falling-block puzzle with modern guideline rules: SRS rotation, hold, ghost piece, T-spins, back-to-back, Marathon, Sprint 40L and Ultra. Plays in your browser, no install.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230d0b1a'/%3E%3Crect x='2' y='9' width='4' height='4' fill='%2300d1ff'/%3E%3Crect x='6' y='9' width='4' height='4' fill='%23ff6fb5'/%3E%3Crect x='10' y='9' width='4' height='4' fill='%23ffd166'/%3E%3Crect x='6' y='5' width='4' height='4' fill='%23a86bff'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="shell">
+  <aside class="col left">
+    <div class="card"><h3>Hold</h3><canvas id="hold" width="96" height="72"></canvas></div>
+    <div class="card stats">
+      <div><span>Score</span><b id="score">0</b></div>
+      <div><span>Lines</span><b id="lines">0</b></div>
+      <div><span>Level</span><b id="level">1</b></div>
+      <div><span id="timeLabel">Time</span><b id="time">0:00.0</b></div>
+      <div><span>Best</span><b id="best">-</b></div>
+    </div>
+  </aside>
+  <main class="board-wrap">
+    <canvas id="board" width="300" height="600"></canvas>
+    <div class="toast" id="toast"></div>
+    <div class="overlay" id="menu">
+      <div class="logo"><i></i><i></i><i></i><i></i></div>
+      <h1>Lumio Blocks</h1>
+      <p class="sub">Guideline rules. No ads, no account.</p>
+      <div class="modes" id="modes">
+        <button data-mode="marathon" class="on"><b>Marathon</b><small>Endless, speeds up every 10 lines</small></button>
+        <button data-mode="sprint"><b>Sprint</b><small>Clear 40 lines, fastest time wins</small></button>
+        <button data-mode="ultra"><b>Ultra</b><small>Two minutes, highest score wins</small></button>
+      </div>
+      <button class="go" id="start">Play</button>
+      <p class="keys">&larr; &rarr; move &middot; &darr; soft drop &middot; Space hard drop<br>&uarr; or X rotate &middot; Z rotate back &middot; C hold &middot; P pause</p>
+      <div class="opts"><label>Theme <select id="theme"><option value="neon">Neon</option><option value="classic">Classic</option><option value="mono">Mono</option></select></label><label><input type="checkbox" id="sound" checked> Sound</label></div>
+    </div>
+    <div class="overlay hidden" id="end"><h2 id="endTitle">Game over</h2><p id="endInfo"></p><button class="go" id="again">Play again</button><button id="toMenu" class="ghost">Menu</button></div>
+    <div class="overlay hidden" id="pause"><h2>Paused</h2><button class="go" id="resume">Resume</button></div>
+  </main>
+  <aside class="col right">
+    <div class="card"><h3>Next</h3><canvas id="next" width="96" height="300"></canvas></div>
+  </aside>
+</div>
+<div class="touch" id="touch">
+  <button data-a="left">&larr;</button><button data-a="right">&rarr;</button><button data-a="down">&darr;</button>
+  <button data-a="ccw">&#8630;</button><button data-a="cw">&#8631;</button><button data-a="hold">Hold</button><button data-a="drop">Drop</button>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
