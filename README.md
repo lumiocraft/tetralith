@@ -2,7 +2,7 @@
 
 Falling-block puzzle with the modern guideline rules, in one small browser page. No install, no ads, no account, no dependencies.
 
-**Play:** https://__OWNER__.github.io/lumio-blocks/
+**Play:** https://lumiocraft.github.io/lumio-blocks/
 
 ![Lumio Blocks gameplay](docs/gameplay.gif)
 
@@ -28,7 +28,7 @@ The GIF and screenshots are real captures of the game in headless Chrome, played
 ## Run locally
 
 ```bash
-git clone https://github.com/__OWNER__/lumio-blocks
+git clone https://github.com/lumiocraft/lumio-blocks
 cd lumio-blocks
 python3 -m http.server 8000
 # open http://localhost:8000
