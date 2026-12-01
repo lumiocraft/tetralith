@@ -2,9 +2,9 @@ import { Game, W, H, HIDDEN, ROT, TYPES } from './src/engine.js';
 const $ = (id) => document.getElementById(id);
 const CELL = 30, VIS = H - HIDDEN;
 const THEMES = {
-  neon: { I: '#00d1ff', O: '#ffd166', T: '#a86bff', S: '#6ee7a8', Z: '#ff5d73', J: '#4d7cff', L: '#ff9f43', glow: true },
-  classic: { I: '#2ed3d3', O: '#e8d13a', T: '#b04ad8', S: '#4cc74c', Z: '#e04545', J: '#3d5be0', L: '#e8892e', glow: false },
-  mono: { I: '#f2efff', O: '#d7d2f0', T: '#bcb5e0', S: '#a39bd0', Z: '#8a82bd', J: '#716aa6', L: '#5a548e', glow: false },
+  neon: { I: '#f97316', O: '#fbbf24', T: '#a3e635', S: '#4ade80', Z: '#f87171', J: '#fb923c', L: '#ef4444' },
+  classic: { I: '#e8892e', O: '#e8d13a', T: '#a3b83a', S: '#4cc74c', Z: '#e04545', J: '#c96a2b', L: '#b8860b' },
+  mono: { I: '#f3ece2', O: '#ded5c7', T: '#c5b9a8', S: '#a99a88', Z: '#8b7d6c', J: '#6f6354', L: '#574d41' },
 };
 const S = { game: null, mode: 'marathon', theme: 'neon', sound: true, keys: new Set(), das: 0, arr: 0, dir: 0, soft: false, particles: [], flash: [], shake: 0, last: 0 };
 const bctx = $('board').getContext('2d'), hctx = $('hold').getContext('2d'), nctx = $('next').getContext('2d');
@@ -28,21 +28,18 @@ const SFX = {
 };
 
 // ---- drawing ----
-function block(c, x, y, size, color, alpha = 1, glow = false) {
+function block(c, x, y, size, color, alpha = 1) {
   c.save(); c.globalAlpha = alpha;
-  if (glow) { c.shadowColor = color; c.shadowBlur = 10; }
   const r = size * 0.18, p = 1.5, w = size - p * 2;
   c.fillStyle = color; c.beginPath(); c.roundRect(x + p, y + p, w, w, r); c.fill();
-  c.shadowBlur = 0;
-  const g = c.createLinearGradient(x, y, x, y + size); g.addColorStop(0, 'rgba(255,255,255,.38)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.28)');
-  c.fillStyle = g; c.beginPath(); c.roundRect(x + p, y + p, w, w, r); c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1.5; c.stroke();
   c.restore();
 }
 function drawBoard() {
   const g = S.game, th = THEMES[S.theme], c = bctx; c.save();
   if (S.shake > 0) c.translate((Math.random() - .5) * S.shake, (Math.random() - .5) * S.shake);
   c.clearRect(-10, -10, 320, 620);
-  c.fillStyle = '#0b0918'; c.fillRect(0, 0, 300, 600);
+  c.fillStyle = '#171513'; c.fillRect(0, 0, 300, 600);
   c.strokeStyle = 'rgba(255,255,255,.045)'; c.lineWidth = 1; c.beginPath();
   for (let x = 1; x < W; x++) { c.moveTo(x * CELL + .5, 0); c.lineTo(x * CELL + .5, 600); }
   for (let y = 1; y < VIS; y++) { c.moveTo(0, y * CELL + .5); c.lineTo(300, y * CELL + .5); }
@@ -53,7 +50,7 @@ function drawBoard() {
     for (const [x, y] of ROT[g.cur.type][g.cur.rot]) {
       const gyy = gy + y - HIDDEN; if (gyy >= 0) { c.strokeStyle = th[g.cur.type]; c.globalAlpha = .55; c.lineWidth = 2; c.beginPath(); c.roundRect((g.cur.x + x) * CELL + 3, gyy * CELL + 3, CELL - 6, CELL - 6, 5); c.stroke(); c.globalAlpha = 1; }
     }
-    for (const [x, y] of g.cells()) if (y >= HIDDEN) block(c, x * CELL, (y - HIDDEN) * CELL, CELL, th[g.cur.type], 1, th.glow);
+    for (const [x, y] of g.cells()) if (y >= HIDDEN) block(c, x * CELL, (y - HIDDEN) * CELL, CELL, th[g.cur.type], 1);
   }
   for (const f of S.flash) { c.fillStyle = `rgba(255,255,255,${f.a})`; c.fillRect(0, (f.y - HIDDEN) * CELL, 300, CELL); }
   for (const p of S.particles) { c.globalAlpha = Math.max(0, p.life); c.fillStyle = p.color; c.fillRect(p.x, p.y, p.s, p.s); }
@@ -104,14 +101,14 @@ function handle(events) {
       S.flash.push({ y: Math.max(HIDDEN, Math.min(H - 1, g.cur ? g.cur.y : H - 1)), a: .7 }); burst(g.cur.y, 26 + e.lines * 12, th.I);
     }
     if (e.type === 'lock' && !e.cleared && g.lastClear && g.lastClear.spin) toast('T-SPIN', THEMES[S.theme].T);
-    if (e.type === 'level') { SFX.level(); toast('LEVEL ' + e.level, '#ffd166'); }
+    if (e.type === 'level') { SFX.level(); toast('LEVEL ' + e.level, '#fbbf24'); }
     if (e.type === 'over' || e.type === 'win') end(e.type === 'win');
   }
 }
 function end(won) {
   const g = S.game, nb = saveBest(g); won ? SFX.win() : SFX.over();
   $('endTitle').textContent = g.mode === 'sprint' ? (won ? 'Sprint complete' : 'Game over') : g.mode === 'ultra' ? 'Time!' : 'Game over';
-  $('endInfo').innerHTML = `Score <b>${g.score.toLocaleString()}</b><br>${g.lines} lines, level ${g.level}, ${fmt(g.time)}${nb ? '<br><b style="color:#ffd166">New best!</b>' : ''}`;
+  $('endInfo').innerHTML = `Score <b>${g.score.toLocaleString()}</b><br>${g.lines} lines, level ${g.level}, ${fmt(g.time)}${nb ? '<br><b style="color:#fbbf24">New best!</b>' : ''}`;
   $('end').classList.remove('hidden');
 }
 

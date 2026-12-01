@@ -21,6 +21,10 @@ The GIF and screenshots are real captures of the game in headless Chrome, played
 - **Handling:** DAS 140 ms, ARR 28 ms, soft drop at roughly 36x speed, touch buttons and a compact HUD (score, hold, next, pause) on phones
 - **Polish:** three themes (Neon, Classic, Mono), synthesized sound effects (no audio files), line-clear flash and particles, screen shake, auto-pause when the tab loses focus, `prefers-reduced-motion` respected
 
+## Colours
+
+The board is warm charcoal with one orange accent: solid fills only, no gradients, no glows, no blur. The seven piece colours stay distinguishable by using warm, green and red tones instead of the usual cyan/purple set, and the three themes (Neon, Classic, Mono) are warm variants of each other. Native controls follow the dark theme through `color-scheme` and `accent-color`.
+
 ## Why
 
 [react-tetris](https://github.com/chvin/react-tetris) (8.7k stars) made a browser falling-block game popular. Lumio Blocks takes the same idea to the current guideline: proper kicks, T-spins, lock delay and hold, plus modes with saved bests. The game logic is a separate pure module with tests, so you can reuse it or write a bot.
