@@ -1,4 +1,4 @@
-// Lumio Blocks engine: Tetris Guideline rules (SRS, 7-bag, hold, ghost, lock delay, T-spins, back-to-back, combos).
+// Lumio Tetralith engine: Tetris Guideline rules (SRS, 7-bag, hold, ghost, lock delay, T-spins, back-to-back, combos).
 // Pure and deterministic: no DOM, no timers. Drive it with step(dtMs) and the input methods.
 export const W = 10, H = 22, HIDDEN = 2; // rows 0-1 are above the visible field
 export const TYPES = ['I', 'O', 'T', 'S', 'Z', 'J', 'L'];

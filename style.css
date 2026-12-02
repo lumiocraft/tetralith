@@ -21,7 +21,7 @@
 .modes button b{display:block}.modes small{color:var(--mute)}
 .modes button:hover{border-color:var(--accent-gold)}.modes button.on{border-color:var(--accent)}
 button.go{background:var(--accent);border:0;border-radius:10px;padding:11px 34px;font:700 15px inherit;color:#1c0d02;cursor:pointer;margin-top:4px}
-button.go:hover{opacity:.9}button.ghost{background:none;border:1px solid var(--line);color:var(--text);padding:8px 24px;border-radius:10px;cursor:pointer}
+button.go:hover{background:#e26a16}button.ghost{background:none;border:1px solid var(--line);color:var(--text);padding:8px 24px;border-radius:10px;cursor:pointer}
 .keys{color:var(--mute);font-size:12px;margin:6px 0 0}.opts{display:flex;gap:16px;color:var(--mute);font-size:12px}
 .opts select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:2px 4px}
 .toast{position:absolute;left:0;right:0;top:34%;text-align:center;font-weight:800;font-size:22px;letter-spacing:.04em;pointer-events:none;opacity:0}

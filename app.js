@@ -27,12 +27,15 @@ const SFX = {
   win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .2, 'triangle', .07, i * .1)),
 };
 
+function mixHex(a, b, t) { const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16);
+  const r = (A >> 16) + (((B >> 16) - (A >> 16)) * t), g = ((A >> 8) & 255) + ((((B >> 8) & 255) - ((A >> 8) & 255)) * t), bl = (A & 255) + (((B & 255) - (A & 255)) * t);
+  return `rgb(${r | 0},${g | 0},${bl | 0})`; }
 // ---- drawing ----
 function block(c, x, y, size, color, alpha = 1) {
   c.save(); c.globalAlpha = alpha;
   const r = size * 0.18, p = 1.5, w = size - p * 2;
   c.fillStyle = color; c.beginPath(); c.roundRect(x + p, y + p, w, w, r); c.fill();
-  c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1.5; c.stroke();
+  c.strokeStyle = '#4a4742'; c.lineWidth = 1.5; c.stroke();
   c.restore();
 }
 function drawBoard() {
@@ -40,7 +43,7 @@ function drawBoard() {
   if (S.shake > 0) c.translate((Math.random() - .5) * S.shake, (Math.random() - .5) * S.shake);
   c.clearRect(-10, -10, 320, 620);
   c.fillStyle = '#171513'; c.fillRect(0, 0, 300, 600);
-  c.strokeStyle = 'rgba(255,255,255,.045)'; c.lineWidth = 1; c.beginPath();
+  c.strokeStyle = '#22201d'; c.lineWidth = 1; c.beginPath();
   for (let x = 1; x < W; x++) { c.moveTo(x * CELL + .5, 0); c.lineTo(x * CELL + .5, 600); }
   for (let y = 1; y < VIS; y++) { c.moveTo(0, y * CELL + .5); c.lineTo(300, y * CELL + .5); }
   c.stroke();
@@ -48,13 +51,13 @@ function drawBoard() {
   if (!g.over) {
     const gy = g.ghostY();
     for (const [x, y] of ROT[g.cur.type][g.cur.rot]) {
-      const gyy = gy + y - HIDDEN; if (gyy >= 0) { c.strokeStyle = th[g.cur.type]; c.globalAlpha = .55; c.lineWidth = 2; c.beginPath(); c.roundRect((g.cur.x + x) * CELL + 3, gyy * CELL + 3, CELL - 6, CELL - 6, 5); c.stroke(); c.globalAlpha = 1; }
+      const gyy = gy + y - HIDDEN; if (gyy >= 0) { c.strokeStyle = mixHex(th[g.cur.type], '#171513', .45); c.lineWidth = 2; c.beginPath(); c.roundRect((g.cur.x + x) * CELL + 3, gyy * CELL + 3, CELL - 6, CELL - 6, 5); c.stroke(); }
     }
     for (const [x, y] of g.cells()) if (y >= HIDDEN) block(c, x * CELL, (y - HIDDEN) * CELL, CELL, th[g.cur.type], 1);
   }
-  for (const f of S.flash) { c.fillStyle = `rgba(255,255,255,${f.a})`; c.fillRect(0, (f.y - HIDDEN) * CELL, 300, CELL); }
-  for (const p of S.particles) { c.globalAlpha = Math.max(0, p.life); c.fillStyle = p.color; c.fillRect(p.x, p.y, p.s, p.s); }
-  c.globalAlpha = 1; c.restore();
+  for (const f of S.flash) { c.fillStyle = mixHex('#ffffff', '#171513', 1 - f.a); c.fillRect(0, (f.y - HIDDEN) * CELL, 300, CELL); }
+  for (const p of S.particles) { c.fillStyle = mixHex(p.color, '#171513', Math.min(1, Math.max(0, 1 - p.life))); c.fillRect(p.x, p.y, p.s, p.s); }
+  c.restore();
 }
 function drawMini(ctx, types, w, h) {
   const th = THEMES[S.theme]; ctx.clearRect(0, 0, w, h); const s = 20;
@@ -77,11 +80,11 @@ function hud() {
   mhctx.drawImage($('hold'), 0, 0, 96, 72, 0, 0, 56, 44);
   mnctx.clearRect(0, 0, 56, 44); mnctx.drawImage($('next'), 0, 0, 96, 58, 0, 3, 56, 34);
 }
-const best = (m) => { const v = localStorage.getItem('lumio-blocks:best:' + m); return v == null ? null : +v; };
+const best = (m) => { const v = localStorage.getItem('tetralith:best:' + m) || localStorage.getItem('lumio-blocks:best:' + m); return v == null ? null : +v; };
 function saveBest(g) {
   const prev = best(g.mode); let score = g.mode === 'sprint' ? (g.won ? g.time : null) : g.score;
   if (score == null) return false; const better = prev == null || (g.mode === 'sprint' ? score < prev : score > prev);
-  if (better) localStorage.setItem('lumio-blocks:best:' + g.mode, String(Math.round(score))); return better;
+  if (better) localStorage.setItem('tetralith:best:' + g.mode, String(Math.round(score))); return better;
 }
 function toast(text, color) { const t = $('toast'); t.textContent = text; t.style.color = color; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); }
 function burst(y, n, color) { for (let i = 0; i < n; i++) S.particles.push({ x: Math.random() * 300, y: (y - HIDDEN) * CELL + 15, vx: (Math.random() - .5) * 5, vy: -Math.random() * 4 - 1, life: 1, s: 2 + Math.random() * 3, color }); }
@@ -169,9 +172,9 @@ function start(seed) {
 $('start').onclick = () => start(); $('again').onclick = () => start();
 $('toMenu').onclick = () => { $('end').classList.add('hidden'); $('menu').classList.remove('hidden'); };
 $('modes').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.mode; document.querySelectorAll('#modes button').forEach((x) => x.classList.toggle('on', x === b)); };
-$('theme').onchange = (e) => { S.theme = e.target.value; localStorage.setItem('lumio-blocks:theme', S.theme); };
+$('theme').onchange = (e) => { S.theme = e.target.value; localStorage.setItem('tetralith:theme', S.theme); };
 $('sound').onchange = (e) => { S.sound = e.target.checked; };
-S.theme = localStorage.getItem('lumio-blocks:theme') || 'neon'; $('theme').value = S.theme;
+S.theme = localStorage.getItem('tetralith:theme') || localStorage.getItem('lumio-blocks:theme') || 'neon'; $('theme').value = S.theme;
 function fit() { const mobile = matchMedia('(max-width:700px),(pointer:coarse)').matches; const k = Math.min(1, (innerHeight - (mobile ? 236 : 20)) / 640, innerWidth / 330); const sh = document.querySelector('.shell'); sh.style.zoom = k; sh.style.paddingTop = mobile ? Math.round(68 / k) + 'px' : ''; }
 addEventListener('resize', fit); fit();
 // test/demo hooks: ?seed=123&mode=sprint autostarts a deterministic game
