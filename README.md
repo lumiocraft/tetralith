@@ -1,14 +1,16 @@
-# Lumio Tetralith
+# Tetralith
 
 Falling-block puzzle with the modern guideline rules, in one small browser page. No install, no ads, no account, no dependencies.
 
 **Play:** https://lumiocraft.github.io/tetralith/
 
-![Lumio Tetralith gameplay](docs/gameplay.gif)
+![Tetralith gameplay](docs/gameplay.gif)
 
 | Menu | A double clear |
 |---|---|
 | ![Menu](docs/menu.png) | ![Double](docs/double.png) |
+
+![Desktop play: pieces stacked, hold used, next queue of five](docs/play-desktop.png)
 
 The GIF and screenshots are real captures of the game in headless Chrome, played by a small bot that sends real key presses (arrows, space) to the page.
 
@@ -27,7 +29,7 @@ The board is warm charcoal with one orange accent: solid fills only, no gradient
 
 ## Why
 
-[react-tetris](https://github.com/chvin/react-tetris) (8.7k stars) made a browser falling-block game popular. Lumio Tetralith takes the same idea to the current guideline: proper kicks, T-spins, lock delay and hold, plus modes with saved bests. The game logic is a separate pure module with tests, so you can reuse it or write a bot.
+[react-tetris](https://github.com/chvin/react-tetris) (8.7k stars) made a browser falling-block game popular. Tetralith takes the same idea to the current guideline: proper kicks, T-spins, lock delay and hold, plus modes with saved bests. The game logic is a separate pure module with tests, so you can reuse it or write a bot.
 
 ## Run locally
 
@@ -37,6 +39,8 @@ cd tetralith
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
+
+Open it through a local server as shown. Opening `index.html` straight from disk (file://) does not work, because browsers block ES modules there and Play does nothing.
 
 Add `?seed=123` to start a deterministic game, or `?seed=123&mode=sprint`.
 
