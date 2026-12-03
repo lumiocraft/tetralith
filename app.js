@@ -175,11 +175,11 @@ $('modes').onclick = (e) => { const b = e.target.closest('button'); if (!b) retu
 $('theme').onchange = (e) => { S.theme = e.target.value; localStorage.setItem('tetralith:theme', S.theme); };
 $('sound').onchange = (e) => { S.sound = e.target.checked; };
 S.theme = localStorage.getItem('tetralith:theme') || localStorage.getItem('lumio-blocks:theme') || 'neon'; $('theme').value = S.theme;
-function fit() { const mobile = matchMedia('(max-width:700px),(pointer:coarse)').matches; const k = Math.min(1, (innerHeight - (mobile ? 236 : 20)) / 640, innerWidth / 330); const sh = document.querySelector('.shell'); sh.style.zoom = k; sh.style.paddingTop = mobile ? Math.round(68 / k) + 'px' : ''; }
+function fit() { const mobile = matchMedia('(max-width:700px),(pointer:coarse)').matches; const k = Math.min(2, (innerHeight - (mobile ? 236 : 20)) / 640, innerWidth / 330); const sh = document.querySelector('.shell'); sh.style.zoom = k; sh.style.paddingTop = mobile ? Math.round(68 / k) + 'px' : ''; }
 addEventListener('resize', fit); fit();
 // test/demo hooks: ?seed=123&mode=sprint autostarts a deterministic game
 const q = new URLSearchParams(location.search);
-window.__lumio = { S, press, start, step: (ms) => { S.game.step(ms); handle(S.game.drain()); }, handle };
+if (q.get('seed') || q.get('test')) window.__tetralith = { S, press, start, step: (ms) => { S.game.step(ms); handle(S.game.drain()); }, handle };
 if (q.get('seed')) { S.mode = q.get('mode') || 'marathon'; start(+q.get('seed')); }
 S.game ||= new Game({ seed: 7 }); // idle backdrop behind the menu
 requestAnimationFrame(tick);
