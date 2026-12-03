@@ -179,9 +179,11 @@ function fit() {
   const mobile = matchMedia('(max-width:700px),(pointer:coarse)').matches;
   const sh = document.querySelector('.shell');
   sh.style.zoom = 1;
-  // Measure the shell as laid out, so the scale follows the real width instead of a guess.
-  const w = sh.offsetWidth || 330, h = sh.offsetHeight || 640;
-  const k = Math.min(2, (innerHeight - (mobile ? 236 : 20)) / h, innerWidth / w);
+  // The shell is as wide as the window; what has to fit is the row of panels inside it.
+  const kids = [...sh.children].filter((el) => el.offsetWidth > 0);
+  const w = kids.reduce((a, el) => a + el.offsetWidth, 0) + 20 * Math.max(0, kids.length - 1);
+  const h = sh.offsetHeight || 640;
+  const k = Math.min(2, (innerHeight - (mobile ? 236 : 20)) / h, innerWidth / (w || 330));
   sh.style.zoom = k;
   sh.style.paddingTop = mobile ? Math.round(68 / k) + 'px' : '';
 }
