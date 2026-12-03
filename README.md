@@ -14,6 +14,14 @@ Falling-block puzzle with the modern guideline rules, in one small browser page.
 
 The GIF and screenshots are real captures of the game in headless Chrome, played by a small bot that sends real key presses (arrows, space) to the page.
 
+## Start here
+
+1. Open https://lumiocraft.github.io/tetralith/ in any browser. Nothing to install, no account.
+2. Pick Marathon, Sprint or Ultra, then play with the arrow keys to move and rotate and Space to drop.
+3. Your best Sprint time and Ultra score stay in this browser.
+
+On a phone the touch buttons do the same thing. Key bindings are fixed (arrows, Z, X, C, Space, P).
+
 ## What makes it feel right
 
 - **Guideline rules:** SRS rotation with full wall-kick tables, 7-bag randomizer, hold, five-piece next queue, ghost piece
