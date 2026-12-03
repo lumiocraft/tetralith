@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- Fix: the idle game behind the menu kept running, so the TIME counter ticked up before you pressed Play and after about two minutes the backdrop topped out and the game-over screen appeared on top of the menu. The backdrop is now frozen while the menu is open.
+- `app.js` cache version bumped to `?v=6`.
+
 ## 1.0.1
 
 - Best scores now write to the `tetralith:best:<mode>` key. Reads still fall back to the pre-rename `lumio-blocks:best:<mode>` key, so an existing user's bests carry over.

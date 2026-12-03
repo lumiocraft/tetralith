@@ -152,7 +152,10 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && S.g
 // ---- loop ----
 function tick(now) {
   const dt = Math.min(50, now - S.last || 16); S.last = now; const g = S.game;
-  if (g && !g.paused && !g.over) {
+  // The game behind the menu is an idle backdrop: it must not run, or its clock ticks up
+  // and after a couple of minutes it tops out and the game-over screen appears over the menu.
+  const menuOpen = !$('menu').classList.contains('hidden');
+  if (g && !g.paused && !g.over && !menuOpen) {
     if (S.dir) { S.das += dt; if (S.das >= DAS) { S.arr += dt; while (S.arr >= ARR) { S.arr -= ARR; g.move(S.dir); } } }
     if (S.soft) { S.softT = (S.softT || 0) + dt; while (S.softT >= 28) { S.softT -= 28; g.softDrop(); } }
     g.step(dt); handle(g.drain());
