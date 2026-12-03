@@ -40,7 +40,7 @@ function block(c, x, y, size, color, alpha = 1) {
 }
 function drawBoard() {
   const g = S.game, th = THEMES[S.theme], c = bctx; c.save();
-  if (S.shake > 0) c.translate((Math.random() - .5) * S.shake, (Math.random() - .5) * S.shake);
+  if (S.shake > 0 && !REDUCE) c.translate((Math.random() - .5) * S.shake, (Math.random() - .5) * S.shake);
   c.clearRect(-10, -10, 320, 620);
   c.fillStyle = '#171513'; c.fillRect(0, 0, 300, 600);
   c.strokeStyle = '#22201d'; c.lineWidth = 1; c.beginPath();
@@ -87,7 +87,7 @@ function saveBest(g) {
   if (better) localStorage.setItem('tetralith:best:' + g.mode, String(Math.round(score))); return better;
 }
 function toast(text, color) { const t = $('toast'); t.textContent = text; t.style.color = color; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show'); }
-function burst(y, n, color) { for (let i = 0; i < n; i++) S.particles.push({ x: Math.random() * 300, y: (y - HIDDEN) * CELL + 15, vx: (Math.random() - .5) * 5, vy: -Math.random() * 4 - 1, life: 1, s: 2 + Math.random() * 3, color }); }
+function burst(y, n, color) { if (REDUCE) return; for (let i = 0; i < n; i++) S.particles.push({ x: Math.random() * 300, y: (y - HIDDEN) * CELL + 15, vx: (Math.random() - .5) * 5, vy: -Math.random() * 4 - 1, life: 1, s: 2 + Math.random() * 3, color }); }
 
 function handle(events) {
   const g = S.game;
@@ -177,6 +177,7 @@ $('sound').onchange = (e) => { S.sound = e.target.checked; };
 S.theme = localStorage.getItem('tetralith:theme') || localStorage.getItem('lumio-blocks:theme') || 'neon'; $('theme').value = S.theme;
 function fit() {
   const mobile = matchMedia('(max-width:700px),(pointer:coarse)').matches;
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sh = document.querySelector('.shell');
   sh.style.zoom = 1;
   // The shell is as wide as the window; what has to fit is the row of panels inside it.
