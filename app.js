@@ -175,7 +175,16 @@ $('modes').onclick = (e) => { const b = e.target.closest('button'); if (!b) retu
 $('theme').onchange = (e) => { S.theme = e.target.value; localStorage.setItem('tetralith:theme', S.theme); };
 $('sound').onchange = (e) => { S.sound = e.target.checked; };
 S.theme = localStorage.getItem('tetralith:theme') || localStorage.getItem('lumio-blocks:theme') || 'neon'; $('theme').value = S.theme;
-function fit() { const mobile = matchMedia('(max-width:700px),(pointer:coarse)').matches; const k = Math.min(2, (innerHeight - (mobile ? 236 : 20)) / 640, innerWidth / 330); const sh = document.querySelector('.shell'); sh.style.zoom = k; sh.style.paddingTop = mobile ? Math.round(68 / k) + 'px' : ''; }
+function fit() {
+  const mobile = matchMedia('(max-width:700px),(pointer:coarse)').matches;
+  const sh = document.querySelector('.shell');
+  sh.style.zoom = 1;
+  // Measure the shell as laid out, so the scale follows the real width instead of a guess.
+  const w = sh.offsetWidth || 330, h = sh.offsetHeight || 640;
+  const k = Math.min(2, (innerHeight - (mobile ? 236 : 20)) / h, innerWidth / w);
+  sh.style.zoom = k;
+  sh.style.paddingTop = mobile ? Math.round(68 / k) + 'px' : '';
+}
 addEventListener('resize', fit); fit();
 // test/demo hooks: ?seed=123&mode=sprint autostarts a deterministic game
 const q = new URLSearchParams(location.search);
